@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Vista de lista -->
+    <record id="equipo_prestamos_sector_view_list" model="ir.ui.view">
+        <field name="name">equipo.prestamos.sector.view.list</field>
+        <field name="model">equipo.prestamos.sector</field>
+        <field name="arch" type="xml">
+            <list string="Sectores">
+                <field name="name"/>
+                <field name="descripcion"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Vista de formulario -->
+    <record id="equipo_prestamos_sector_view_form" model="ir.ui.view">
+        <field name="name">equipo.prestamos.sector.view.form</field>
+        <field name="model">equipo.prestamos.sector</field>
+        <field name="arch" type="xml">
+            <form string="Sector">
+                <sheet>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1>
+                            <field name="name" placeholder="Ej. Sector Norte"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <field name="descripcion"/>
+                    </group>
+                    <group>
+                        <field name="tumba_ids"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Acción -->
+    <record id="action_equipo_prestamos_sector" model="ir.actions.act_window">
+        <field name="name">Sectores</field>
+        <field name="res_model">equipo.prestamos.sector</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Crea tu primer sector.
+            </p>
+            <p>
+                Un sector del cementerio contiene varias tumbas.
+            </p>
+        </field>
+    </record>
+
+    <!-- Submenú -->
+    <menuitem id="menu_equipo_prestamos_sector"
+              name="Sectores"
+              parent="menu_equipo_prestamos_root"
+              action="action_equipo_prestamos_sector"
+              sequence="20"/>
+
+</odoo>
