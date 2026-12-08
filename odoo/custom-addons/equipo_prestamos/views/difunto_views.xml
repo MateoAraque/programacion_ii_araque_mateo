@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Vista de lista -->
+    <record id="equipo_prestamos_difunto_view_list" model="ir.ui.view">
+        <field name="name">equipo.prestamos.difunto.view.list</field>
+        <field name="model">equipo.prestamos.difunto</field>
+        <field name="arch" type="xml">
+            <list string="Difuntos">
+                <field name="cedula"/>
+                <field name="name"/>
+                <field name="apellido"/>
+                <field name="fecha_nacimiento"/>
+                <field name="fecha_fallecimiento"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Vista de formulario -->
+    <record id="equipo_prestamos_difunto_view_form" model="ir.ui.view">
+        <field name="name">equipo.prestamos.difunto.view.form</field>
+        <field name="model">equipo.prestamos.difunto</field>
+        <field name="arch" type="xml">
+            <form string="Difunto">
+                <sheet>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1>
+                            <field name="name"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="apellido"/>
+                            <field name="cedula"/>
+                        </group>
+                        <group>
+                            <field name="fecha_nacimiento"/>
+                            <field name="fecha_fallecimiento"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Acción -->
+    <record id="action_equipo_prestamos_difunto" model="ir.actions.act_window">
+        <field name="name">Difuntos</field>
+        <field name="res_model">equipo.prestamos.difunto</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Registra tu primer difunto.
+            </p>
+            <p>
+                Registro de los difuntos del cementerio.
+            </p>
+        </field>
+    </record>
+
+    <!-- Submenú -->
+    <menuitem id="menu_equipo_prestamos_difunto"
+              name="Difuntos"
+              parent="menu_equipo_prestamos_root"
+              action="action_equipo_prestamos_difunto"
+              sequence="40"/>
+
+</odoo>
