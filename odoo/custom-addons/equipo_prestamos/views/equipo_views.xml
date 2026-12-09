@@ -7,11 +7,12 @@
         <field name="model">equipo.prestamos.equipo</field>
         <field name="arch" type="xml">
             <list string="Equipos"
-                decoration-success="estado == 'disponible'"
-                decoration-muted="estado == 'prestado'"
-                decoration-warning="estado == 'mantenimiento'">
+                  decoration-success="estado == 'disponible'"
+                  decoration-muted="estado == 'prestado'"
+                  decoration-warning="estado == 'mantenimiento'">
                 <field name="codigo"/>
                 <field name="name"/>
+                <field name="marca_id"/>
                 <field name="categoria"/>
                 <field name="estado" widget="badge"/>
             </list>
@@ -34,6 +35,7 @@
                     <group>
                         <group>
                             <field name="codigo" placeholder="EQ-0001"/>
+                            <field name="marca_id"/>
                         </group>
                         <group>
                             <field name="categoria"/>
@@ -46,7 +48,7 @@
     </record>
 
     <!-- ③ Acción: qué modelo abrir y con qué vistas.
-        El menú ④ la referencia por este id. -->
+         El menú ④ la referencia por este id. -->
     <record id="action_equipo_prestamos_equipo" model="ir.actions.act_window">
         <field name="name">Equipos</field>
         <field name="res_model">equipo.prestamos.equipo</field>
@@ -63,17 +65,17 @@
     </record>
 
 <!-- ④a Menú raíz: sin action, solo agrupa.
-        Desaparece de la barra si se queda sin hijos. -->
+          Desaparece de la barra si se queda sin hijos. -->
     <menuitem id="menu_equipo_prestamos_root"
-            name="Préstamos de Equipos"
-            groups="base.group_user"
-            sequence="10"/>
+              name="Préstamos de Equipos"
+              groups="base.group_user"
+              sequence="10"/>
 
     <!-- ④b Menú hoja: parent → ④a,  action → ③ -->
     <menuitem id="menu_equipo_prestamos_equipo"
-            name="Equipos"
-            parent="menu_equipo_prestamos_root"
-            action="action_equipo_prestamos_equipo"
-            sequence="10"/>
+              name="Equipos"
+              parent="menu_equipo_prestamos_root"
+              action="action_equipo_prestamos_equipo"
+              sequence="10"/>
 
 </odoo>
