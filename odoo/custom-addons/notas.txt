@@ -1,1 +1,9 @@
-python odoo/odoo-bin --config=odoo-dev.conf -u equipoprestamos -d odoo19_dev --stop-after-init
+ARRANCAR odoo19_dev
+python odoo/odoo-bin --config=odoo-dev.conf
+
+ACTUALIZAR MODULO
+python odoo/odoo-bin --config=odoo-dev.conf -u equipo-prestamos -d odoo19_dev --stop-after-init
+
+MODO SHELL
+python odoo/odoo-bin shell --config=odoo-dev.conf -d odoo19_dev
+python odoo/odoo-bin shell --config=odoo-dev.conf -d odoo19_dev < /home/mateiio/Documents/programacion_ii_araque_mateo/odoo/custom-addons/equipo_prestamos/scripts/1_contar_equipos.py          
